@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 50%, #ffb3b3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Elegant Header */
+        .elegant-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            color: #b30047;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .question-mark {
+            font-family: 'Dancing Script', cursive;
+            color: #ff3366;
+            font-size: clamp(4rem, 10vw, 6rem);
+            display: inline-block;
+            animation: gentlePulse 3s infinite;
+            margin-left: 10px;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            color: #cc0066;
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        /* Button Container - Stacked for Mobile */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+            gap: 25px;
+            margin: 40px 0;
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Elegant Button Styles */
+        .elegant-button {
+            padding: 20px 50px;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(179, 0, 71, 0.2);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .elegant-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.6s;
+        }
+
+        .elegant-button:hover::before {
+            left: 100%;
+        }
+
+        .yes-button {
+            background: linear-gradient(145deg, #4CAF50, #388E3C);
+            color: white;
+            border: 3px solid #2E7D32;
+            z-index: 21;
+            order: 1;
+        }
+
+        .yes-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+            background: linear-gradient(145deg, #388E3C, #2E7D32);
+        }
+
+        .no-button {
+            background: linear-gradient(145deg, #ff4d6d, #c9184a);
+            color: white;
+            border: 3px solid #a4133c;
+            cursor: not-allowed;
+            position: relative;
+            z-index: 20;
+            order: 2;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .no-button:hover {
+            /* No hover effect since it moves */
+        }
+
+        /* Mobile-specific button arrangement */
+        @media (max-width: 768px) {
+            .buttons-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .yes-button {
+                order: 1;
+            }
+            
+            .no-button {
+                order: 2;
+                margin-top: 0;
+            }
+        }
+
+        /* Elegant Message Box */
+        .elegant-message {
+            background: rgba(255, 255, 255, 0.92);
+            padding: clamp(25px, 4vw, 40px);
+            border-radius: 25px;
+            max-width: 700px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 15px 35px rgba(179, 0, 71, 0.1);
+            border: 2px solid #ffccd5;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 2s ease;
+        }
+
+        .elegant-message:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0,20 Q25,0 50,20 T100,20' fill='%23ffccd5'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+        }
+
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: #b30047;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .message-text {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Mobile Instructions */
+        .mobile-instruction {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #b30047;
+            text-align: center;
+            border: 1px dashed #ff99aa;
+            max-width: 500px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-instruction {
+                display: block;
+            }
+        }
+
+        /* Success Message */
+        .success-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(179, 0, 71, 0.2);
+            border: 3px solid #ffccd5;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .success-icon {
+            font-size: clamp(4rem, 10vw, 6rem);
+            color: #4CAF50;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .success-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: #b30047;
+            margin-bottom: 20px;
+        }
+
+        .success-text {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .reset-button {
+            background: linear-gradient(145deg, #b30047, #ff3366);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .reset-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(179, 0, 71, 0.3);
+        }
+
+        /* Footer */
+        .elegant-footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: #b30047;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            z-index: 10;
+            padding: 0 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Decorative Elements */
+        .decorative-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 51, 102, 0.15);
+            font-size: clamp(20px, 4vw, 40px);
+            animation: floatUp 20s infinite linear;
+        }
+
+        .rose-petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff99aa;
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(45deg);
+            opacity: 0.3;
+            animation: floatDown 25s infinite linear;
+        }
+
+        .elegant-border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed rgba(179, 0, 71, 0.1);
+            border-radius: 30px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.2;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes moveNoButton {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 50px) rotate(10deg);
+            }
+            50% {
+                transform: translate(-80px, 100px) rotate(-10deg);
+            }
+            75% {
+                transform: translate(120px, -50px) rotate(15deg);
+            }
+            100% {
+                transform: translate(-100px, 80px) rotate(-15deg);
+            }
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .elegant-button {
+                padding: 18px 30px;
+                max-width: 280px;
+            }
+            
+            .elegant-message {
+                padding: 25px 20px;
+            }
+            
+            .mobile-instruction {
+                padding: 12px 15px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .elegant-button {
+                padding: 15px 25px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorative-hearts" id="hearts-container"></div>
+    <div class="elegant-border"></div>
+    
+    <div class="container">
+        <div class="elegant-header">
+            <h1 class="main-title">Will You Be My Valentine<span class="question-mark">?</span></h1>
+            <div class="subtitle">The most important question of the year</div>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="elegant-button yes-button" id="yesButton">
+                <i class="fas fa-heart"></i> Yes, Absolutely!
+            </button>
+            
+            <button class="elegant-button no-button" id="noButton">
+                <i class="fas fa-times"></i> No
+            </button>
+        </div>
+        
+        <div class="mobile-instruction">
+            <i class="fas fa-mobile-alt"></i> Tap "Yes" to accept! The "No" button will elegantly move away if you try to tap it.
+        </div>
+        
+        <div class="elegant-message">
+            <h2 class="message-title">A Special Question for You</h2>
+            <p class="message-text">I've been waiting for the perfect moment to ask you this important question. My heart is filled with hope and excitement as I wonder if you'll make this Valentine's Day extra special by being mine.</p>
+            <p class="message-text">Choose "Yes" to make my dreams come true, or try to choose "No" if you dare!</p>
+        </div>
+        
+        <div class="success-container" id="successContainer">
+            <div class="success-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2 class="success-title">You Said Yes!</h2>
+            <p class="success-text">My heart is overflowing with joy! You've made this Valentine's Day the most magical one ever. I can't wait to celebrate this beautiful day with you and create unforgettable memories together.</p>
+            <button class="reset-button" id="resetButton">
+                <i class="fas fa-redo"></i> Ask Again
+            </button>
+        </div>
+        
+        <div class="elegant-footer">
+            Made with <i class="fas fa-heart" style="color:#ff3366;"></i> for the most special person
+        </div>
+    </div>
+
+    <script>
+        // Create decorative elements
+        const heartsContainer = document.getElementById('hearts-container');
+        
+        // Create floating hearts
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 15 + 20) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.color = i % 3 === 0 ? 'rgba(255, 51, 102, 0.15)' : 
+                              i % 3 === 1 ? 'rgba(204, 0, 102, 0.1)' : 
+                              'rgba(179, 0, 71, 0.1)';
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Create rose petals
+        for (let i = 0; i < 15; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('rose-petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = (Math.random() * 15 + 10) + 'px';
+            petal.style.height = (Math.random() * 15 + 10) + 'px';
+            petal.style.animationDuration = (Math.random() * 20 + 25) + 's';
+            petal.style.animationDelay = Math.random() * 10 + 's';
+            petal.style.backgroundColor = i % 2 === 0 ? '#ff99aa' : '#ffccd5';
+            heartsContainer.appendChild(petal);
+        }
+        
+        // Get DOM elements
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const successContainer = document.getElementById('successContainer');
+        const resetButton = document.getElementById('resetButton');
+        const messageContainer = document.querySelector('.elegant-message');
+        const mobileInstruction = document.querySelector('.mobile-instruction');
+        const buttonsContainer = document.querySelector('.buttons-container');
+        
+        // Store original positions
+        const originalNoPosition = {
+            top: noButton.style.top,
+            left: noButton.style.left,
+            transform: noButton.style.transform
+        };
+        
+        // Function to move the "No" button elegantly
+        function moveNoButtonElegantly() {
+            const container = buttonsContainer.getBoundingClientRect();
+            const buttonWidth = noButton.offsetWidth;
+            const buttonHeight = noButton.offsetHeight;
+            
+            // Calculate safe area (avoiding overlap with Yes button)
+            const yesRect = yesButton.getBoundingClientRect();
+            const buffer = 30; // Minimum distance between buttons
+            
+            let newX, newY;
+            let attempts = 0;
+            const maxAttempts = 20;
+            
+            do {
+                // Calculate random position within container
+                newX = Math.random() * (container.width - buttonWidth);
+                newY = Math.random() * (container.height - buttonHeight);
+                
+                // Check if this position overlaps with Yes button
+                const noRect = {
+                    left: container.left + newX,
+                    right: container.left + newX + buttonWidth,
+                    top: container.top + newY,
+                    bottom: container.top + newY + buttonHeight
+                };
+                
+                const overlap = !(
+                    noRect.right < yesRect.left - buffer ||
+                    noRect.left > yesRect.right + buffer ||
+                    noRect.bottom < yesRect.top - buffer ||
+                    noRect.top > yesRect.bottom + buffer
+                );
+                
+                attempts++;
+                
+                // If we've tried too many times, just accept any position
+                if (attempts >= maxAttempts) {
+                    break;
+                }
+            } while (attempts < maxAttempts);
+            
+            // Apply the new position
+            noButton.style.position = 'absolute';
+            noButton.style.left = `${newX}px`;
+            noButton.style.top = `${newY}px`;
+            
+            // Add a smooth transition
+            noButton.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            
+            // Create elegant effect
+            createElegantEffect(noButton);
+        }
+        
+        // Function to create elegant effect when No button moves
+        function createElegantEffect(element) {
+            const rect = element.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            // Create rose petals effect
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.style.position = 'fixed';
+                    petal.style.left = x + 'px';
+                    petal.style.top = y + 'px';
+                    petal.style.width = '15px';
+                    petal.style.height = '15px';
+                    petal.style.backgroundColor = '#ff99aa';
+                    petal.style.borderRadius = '50% 0 50% 50%';
+                    petal.style.transform = 'rotate(45deg)';
+                    petal.style.zIndex = '1000';
+                    petal.style.opacity = '0.7';
+                    petal.style.pointerEvents = 'none';
+                    
+                    // Animation
+                    const angle = (i / 12) * Math.PI * 2;
+                    const distance = 80 + Math.random() * 40;
+                    petal.style.animation = `movePetal 1s forwards`;
+                    petal.style.setProperty('--angle', angle);
+                    petal.style.setProperty('--distance', distance + 'px');
+                    
+                    document.body.appendChild(petal);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        petal.remove();
+                    }, 1000);
+                }, i * 50);
+            }
+            
+            // Add custom animation for petals
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes movePetal {
+                    0% {
+                        transform: rotate(45deg) translate(0, 0);
+                        opacity: 0.7;
+                    }
+                    100% {
+                        transform: rotate(45deg) translate(
+                            calc(cos(var(--angle)) * var(--distance)), 
+                            calc(sin(var(--angle)) * var(--distance))
+                        );
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Function to handle "Yes" button click
+        function handleYesClick() {
+            // Hide elements
+            messageContainer.style.display = 'none';
+            yesButton.style.display = 'none';
+            noButton.style.display = 'none';
+            mobileInstruction.style.display = 'none';
+            
+            // Show success message
+            successContainer.style.display = 'block';
+            
+            // Create celebration
+            createCelebration();
+            
+            // Play subtle sound if allowed
+            playCelebrationSound();
+        }
+        
+        // Function to create celebration effects
+        function createCelebration() {
+            // Create floating hearts
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    heart.style.color = i % 3 === 0 ? '#ff3366' : 
+                                      i % 3 === 1 ? '#b30047' : '#ff99cc';
+                    heart.style.zIndex = '5';
+                    heart.style.opacity = '0.8';
+                    heart.style.pointerEvents = 'none';
+                    
+                    // Animation
+                    const duration = 3 + Math.random() * 2;
+                    heart.style.animation = `floatUp ${duration}s forwards`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, duration * 1000);
+                }, i * 100);
+            }
+            
+            // Add golden sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.style.position = 'fixed';
+                    sparkle.style.left = Math.random() * 100 + 'vw';
+                    sparkle.style.top = Math.random() * 100 + 'vh';
+                    sparkle.style.width = '10px';
+                    sparkle.style.height = '10px';
+                    sparkle.style.backgroundColor = '#FFD700';
+                    sparkle.style.borderRadius = '50%';
+                    sparkle.style.boxShadow = '0 0 10px #FFD700';
+                    sparkle.style.zIndex = '5';
+                    sparkle.style.animation = 'sparkle 1.5s infinite alternate';
+                    
+                    document.body.appendChild(sparkle);
+                    
+                    // Remove after a while
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 3000);
+                }, i * 150);
+            }
+            
+            // Add sparkle animation
+            const sparkleStyle = document.createElement('style');
+            sparkleStyle.textContent = `
+                @keyframes sparkle {
+                    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+                    50% { opacity: 1; transform: scale(1.2); }
+                }
+            `;
+            document.head.appendChild(sparkleStyle);
+        }
+        
+        // Function to play celebration sound
+        function playCelebrationSound() {
+            // Create a simple celebration sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio context not supported");
+            }
+        }
+        
+        // Function to reset the page
+        function resetPage() {
+            // Hide success container
+            successContainer.style.display = 'none';
+            
+            // Show original elements
+            messageContainer.style.display = 'block';
+            yesButton.style.display = 'flex';
+            noButton.style.display = 'flex';
+            mobileInstruction.style.display = 'block';
+            
+            // Reset No button position
+            noButton.style.position = 'relative';
+            noButton.style.left = '';
+            noButton.style.top = '';
+            noButton.style.transform = '';
+        }
+        
+        // Add event listeners
+        yesButton.addEventListener('click', handleYesClick);
+        resetButton.addEventListener('click', resetPage);
+        
+        // Make "No" button move on various interactions
+        noButton.addEventListener('mouseover', moveNoButtonElegantly);
+        noButton.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButtonElegantly();
+        });
+        
+        // For mobile: also move when finger gets close
+        if ('ontouchstart' in window) {
+            document.addEventListener('touchmove', function(e) {
+                const touch = e.touches[0];
+                const noRect = noButton.getBoundingClientRect();
+                
+                // Calculate distance from touch to button center
+                const distance = Math.sqrt(
+                    Math.pow(touch.clientX - (noRect.left + noRect.width/2), 2) + 
+                    Math.pow(touch.clientY - (noRect.top + noRect.height/2), 2)
+                );
+                
+                // If touch is within 100px of the button, move it
+                if (distance < 100) {
+                    moveNoButtonElegantly();
+                }
+            });
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure buttons are properly positioned
+            setTimeout(() => {
+                noButton.style.position = 'relative';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
